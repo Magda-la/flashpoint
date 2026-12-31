@@ -92,6 +92,6 @@ Real trace from the small 2-vCPU Proxmox guest. The last of three streamed waves
 
 ## Build with us
 
-Core 0.2.0 targets **reviewed workloads on dedicated runners**. [Release notes](CHANGELOG.md). Do not assume hostile multi-tenant isolation. Use [mutual TLS](engine/TLS.md) on private networks. [Contribute a benchmark](CONTRIBUTING.md), [report a bug](https://github.com/Magda-la/flashpoint/issues) or review [security boundaries](SECURITY.md).
+Core 0.2.0 targets **reviewed workloads on dedicated runners**. [Release notes](CHANGELOG.md). Do not assume hostile multi-tenant isolation. Use [mutual TLS](engine/TLS.md) on private networks. [File an issue](https://github.com/Magda-la/flashpoint/issues/new/choose), [follow a report through verification](docs/issue-flow.md) or [contribute a change](CONTRIBUTING.md). For possible vulnerabilities, [report privately](https://github.com/Magda-la/flashpoint/security/advisories/new). See [security boundaries](SECURITY.md).
 
 Looking for the original Python spawner? [Legacy documentation](LEGACY.md). Its API and installer are separate from Core.

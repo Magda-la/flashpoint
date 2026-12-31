@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/Magda-la/flashpoint/security/advisories/new
+    about: Use a private advisory for potential vulnerabilities. Do not post details in public issues.
+  - name: Installation and first verified result
+    url: https://github.com/Magda-la/flashpoint/blob/main/docs/install-core.md
+    about: Choose a runner, check the requirements and verify a saved result.
+  - name: Issue rules and verification steps
+    url: https://github.com/Magda-la/flashpoint/blob/main/docs/issue-flow.md
+    about: Choose a report type and see what happens before an issue is closed.

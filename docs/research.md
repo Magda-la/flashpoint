@@ -10,16 +10,16 @@ These measurements came from different stages of the [12-vCPU preview test](../e
 
 | What was measured | Observation | What it means |
 |---|---:|---|
-| Empty pools to 2,000 resident Docker containers | 541.61 s | Stable container IDs were checked twice. The image was cached. |
+| Empty pools to 2,000 resident Docker containers | 541.615 s | Stable container IDs were checked twice. The image was cached. |
 | Command dispatched to an already prepared container | 5.21 ms median, 20.07 ms p95 | Time to Docker's HTTP upgrade response, not job completion. |
 | Echo wave using the prepared stock | 242.43 s | The wave included actual work. Each prepared container was consumed once. |
 | 10,000 WASM squares | 5.99 s median | Three streamed waves. No per-job container or model launch. |
 
-The [opt-in pipeline trial](../engine/lab/IGNITION.md) improved readiness at 64 containers (69.34 to 46.32 seconds) but was slower at 2,000 (541.62 to 777.98 seconds). Background load differed. Treat those comparisons as observations, not the isolated effect of a switch. Time to first result and time to replenish all stock both matter for repeated bursts.
+The [opt-in pipeline trial](../engine/lab/IGNITION.md) improved readiness at 64 containers (69.34 to 46.32 seconds) but was slower at 2,000 (541.615 to 777.979 seconds). Background load differed. Treat those comparisons as observations, not the isolated effect of a switch. Time to first result and time to replenish all stock both matter for repeated bursts.
 
 ## When does a second runner help?
 
-In [ML-001](https://github.com/Magda-la/research), the same 4,096 inputs went through three paths on one Mac. Every path persisted results to SQLite. The timer included preparation, dispatch, reading each saved receipt and checking its answer. The two Flashpoint configurations shared a total of two application slots; the operating system did not enforce equivalent CPU quotas.
+In [ML-001](https://github.com/Magda-la/research/blob/78d28f53f3d45f17aa48f8fffdce8ca0b9c3adb7/experiments/ml-001/README.md), the same 4,096 inputs went through three paths on one Mac. Every path persisted results to SQLite. The timer included preparation, dispatch, reading each saved receipt and checking its answer. The two Flashpoint configurations shared a total of two application slots; the operating system did not enforce equivalent CPU quotas.
 
 | Path | Warm median | Warm p95 |
 |---|---:|---:|
@@ -53,6 +53,8 @@ These are **deterministic policy results**, reproduced from 18,000 stage records
 In a **separate recorded local inference run**, Qwen alone returned 767 correct answers. A policy that also consulted Gemma and sent 551 disagreements to Llama returned 775. The combined policy used 501,197 tokens instead of 193,800. It reduced misses from 117 to 108, added one false alarm and left the same 100 unresolved. These are recorded model metrics, not new calls made by the offline reproduction.
 
 On the 800-case holdout the combined policy had lower loss with equal penalties (182 versus 190). Charging ten units per false alarm, one per miss and two per review reversed the comparison (398 versus 397). The repeated templates and calibration ties limit generalisation. The recorded study excluded an interrupted remote attempt. Neither a majority vote nor a verified citation grants authority to act.
+
+[ML-002: reproduce the comparison](https://github.com/Magda-la/research/blob/78d28f53f3d45f17aa48f8fffdce8ca0b9c3adb7/experiments/ml-002/README.md) shows the trade on the held-out cases: escalation avoided nine misses but added one false alarm, with the same number of cases left for review. If a false alarm costs as much as nine misses, the two policies tie before compute costs.
 
 [Method and model versions](../flow/study03/FULL.md) · [Recorded metrics](../flow/study03/live-metrics.json) · [How to repeat the offline study](flow.md#run-the-policy-experiment)
 
