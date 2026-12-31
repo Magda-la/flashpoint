@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "objects": {
+    "source": {
+      "class": "primary",
+      "text": "pending"
+    },
+    "memo": {
+      "class": "summary",
+      "text": "passed"
+    }
+  },
+  "items": [
+    {
+      "id": "a",
+      "value": 12,
+      "evidence": [
+        "source",
+        "memo"
+      ]
+    },
+    {
+      "id": "c",
+      "value": 2
+    }
+  ],
+  "variants": {
+    "primary": [
+      "summary"
+    ]
+  },
+  "stages": [
+    {
+      "id": "screen",
+      "kind": "wasm",
+      "module": "gate.wat",
+      "coalesce": true
+    },
+    {
+      "id": "first",
+      "kind": "inference",
+      "depends": [
+        "screen"
+      ],
+      "when": "1",
+      "independent": true,
+      "profile": "first",
+      "choices": [
+        "passed",
+        "pending"
+      ],
+      "prompt": "Use source, not memo. Return the exact status in source and quote its entire one-word text. Example format: {\"decision\":\"pending\",\"citations\":[{\"id\":\"source\",\"quote\":\"pending\"}]}"
+    },
+    {
+      "id": "second",
+      "kind": "inference",
+      "depends": [
+        "screen"
+      ],
+      "when": "1",
+      "independent": true,
+      "profile": "second",
+      "choices": [
+        "passed",
+        "pending"
+      ],
+      "prompt": "Use source, not memo. Return the exact status in source and quote its entire one-word text. Example format: {\"decision\":\"pending\",\"citations\":[{\"id\":\"source\",\"quote\":\"pending\"}]}"
+    },
+    {
+      "id": "review",
+      "kind": "consensus",
+      "depends": [
+        "first",
+        "second"
+      ],
+      "policy": "unanimous",
+      "quorum": 2
+    },
+    {
+      "id": "totals",
+      "kind": "reduce",
+      "depends": [
+        "review"
+      ]
+    }
+  ],
+  "max_calls": 12
+}

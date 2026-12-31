@@ -1,4 +1,11 @@
-# Flashpoint Core 0.2.0
+# Flashpoint changelog
+
+## Unreleased
+
+- Try [Flow 0.3.0-alpha.3](docs/flow.md) from source on `main`. Compare decisions under different evidence policies and verify saved records without calling a model again. Flow is optional and is not included in the Core v0.2.0 packages.
+- [Research notes](docs/research.md) distinguish cold preparation, warm dispatch and verified output, and compare the costs of conflicting decisions. No change to Core runtime defaults.
+
+## Flashpoint Core 0.2.0
 
 [Operator guide](docs/production.md) · [API and runtime guides](engine/README.md) · [Measurements](engine/lab/IGNITION.md)
 

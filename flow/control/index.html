@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Mission Control 2.0 · Flashpoint Flow</title>
+<style>
+:root{color-scheme:dark;--ink:#edf4fc;--dim:#a1b4c9;--line:#2b3d51;--panel:#111d2b;--mint:#60edc6;--gold:#ffd078;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:#09121e;color:var(--ink);font:14px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:1600px;margin:auto;padding:24px clamp(14px,4vw,65px)}
+header,.row,form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.push{margin-left:auto}header{border-bottom:1px solid var(--line);padding-bottom:20px}h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:-.6px}h2{font-size:17px}small,p,summary{color:var(--dim)}small{font-size:12px}b,code,.eyebrow,td{font-family:var(--mono)}.eyebrow,th{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mint)}
+input,select,button{border:1px solid #40546c;background:#162537;color:inherit;border-radius:7px;min-height:38px;padding:7px 12px;font:inherit;max-width:100%}button,summary,select{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:var(--mint);background:#1c383e}.primary{background:var(--mint);color:#082326;font-weight:700;border-color:transparent}.primary:hover{background:#99ffdc}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section,#empty,details.panel{margin-top:16px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:18px}#empty,#graph{background:radial-gradient(#24374a 1px,transparent 1px) 0 0/18px 18px,#0b1623}#empty{padding:10vh 20px;text-align:center}#empty h2{font-size:clamp(26px,4vw,42px);letter-spacing:-1px;margin:12px 0}#empty button{margin:24px 0}#error,#warning{color:var(--gold)}#error:not(:empty),#warning:not(:empty){padding-top:12px}
+#metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:9px;overflow:hidden;margin:15px 0}#metrics div{padding:14px;background:#0b1623}#metrics strong{display:block;font:600 clamp(17px,2vw,26px)/1.6 var(--mono)}#statuses button,.badge{font:12px var(--mono);color:var(--tone);border-radius:20px}.badge{background:#0a1521;padding:5px 9px;white-space:nowrap}
+#graph{overflow:auto;max-height:45vh;margin-top:12px;border-radius:8px}#plane{position:relative}#plane svg,.node{position:absolute}.node{width:190px;height:76px;border-left:4px solid var(--tone);text-align:left;padding:6px 10px;background:#142538}.node>*{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.node small:last-child{color:var(--tone)}.edge{stroke:#75a6ba;stroke-width:1.8;fill:none}
+form{margin:14px 0}input[type=search]{flex:1 1 230px;min-width:0}.scroll{overflow:auto;max-height:60vh}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}td,th{padding:11px;border-bottom:1px solid var(--line);max-width:280px;min-width:88px}th{background:#0c1826;position:sticky;top:0;color:var(--dim)}td small{display:block}tr:hover{background:#172839}.link{color:var(--mint);background:none;border:0;text-align:left;padding:4px;overflow-wrap:anywhere}td:nth-last-child(-n+3){white-space:nowrap}#count{margin:10px 0}
+dialog{width:min(620px,100%);height:100%;max-height:100%;max-width:100%;margin:0 0 0 auto;border:0;border-left:1px solid var(--line);padding:24px;background:var(--panel);color:inherit}dialog::backdrop{background:#020810b8}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#08131f;padding:14px;border-radius:8px}dialog h3{color:var(--mint);border-top:1px solid var(--line);padding-top:16px}dialog p{margin:8px 0}dialog button{margin:3px}summary{font-weight:600}
+@media(max-width:700px){#metrics{grid-template-columns:1fr 1fr}section,details.panel{padding:12px}header .push{margin-left:0;width:100%}form select{flex:1 1 135px}.row>*{min-width:0}}
+</style>
+<main>
+<header><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><path fill="#60edc6" d="M2 22 17 3h22L24 22H14l9-12h-3L10 22h9L5 40l6-14H2z"/></svg><div><div class="eyebrow">Flashpoint / Flow</div><h1>Mission Control <small>2.0</small></h1></div>
+<div class="row push"><small>Local only</small><button id="compare" disabled>Compare baseline</button><button class="primary" id="open">Open report</button></div></header>
+<input hidden type="file" id="file" accept=".json,application/json" aria-label="Current report"><input hidden type="file" id="baseline" accept=".json,application/json" aria-label="Baseline report">
+<section id="live" hidden>
+<div class="row"><span class="eyebrow">Live · read only</span><strong role="status" id="state">Connecting…</strong><small class="push" id="connection"></small></div>
+<div class="row"><progress aria-label="Sealed batches" id="progress"></progress><b id="batches"></b><span class="push">Host CPU <b id="cpu">—</b></span><span>Host memory <b id="memory">—</b></span></div>
+<p id="process"></p>
+</section>
+<div role="alert" id="error"></div>
+<div id="empty"><span class="eyebrow">Run inspector</span><h2>Trace a Flow run</h2><p>Open a JSON report to inspect dependencies, decisions and spend.</p><button class="primary" id="start">Choose report…</button><p>Files stay in this tab. No upload, account or server.</p></div>
+<div id="viewer" hidden>
+<section><div class="row"><div><div class="eyebrow">Current run</div><h2 id="run"></h2><p id="manifest"></p></div><button class="push" id="clear" hidden>Remove baseline</button></div><p id="against"></p><div id="metrics"></div><div class="row" id="statuses"></div></section>
+<details open class="panel"><summary>Dependency graph · current run</summary><p id="warning"></p><small>Parents → children · select a node to trace links · filters apply to the ledger below</small><div id="graph" tabindex="0" role="region" aria-label="Scrollable dependency graph"></div></details>
+<section><div class="row"><h2>Record ledger</h2><button class="push" id="export">Export current matches ↓ JSON</button></div>
+<form id="filters"><input id="query" type="search" aria-label="Search record fields" placeholder="Search IDs, items, decisions, models…"><select id="stage" aria-label="Stage"></select><select id="status" aria-label="Status"></select><select id="change" aria-label="Comparison"><option value="">All changes</option><option>Changed</option><option>Added</option><option>Removed</option><option>Unchanged</option></select><select id="sort" aria-label="Sort records"><option value="">Report order</option><option value="elapsed_ms">Slowest first</option><option value="cost_usd">Highest cost</option><option value="tokens">Most tokens</option></select><button id="reset" type="button">Reset</button></form>
+<p role="status" id="count"></p><div class="scroll" tabindex="0" role="region" aria-label="Record results"><table aria-label="Flow records"><thead><tr><th>Record / item</th><th>Stage / variant</th><th>Status</th><th>Decision</th><th id="diff">Change</th><th>Time</th><th>Tokens</th><th>USD</th></tr></thead><tbody></tbody></table></div><button id="more" hidden>Show more</button></section>
+</div><dialog aria-labelledby="title"><div class="row"><span class="eyebrow">Record inspector</span><button id="close" class="push">Close ×</button></div><h2 id="title" tabindex="-1"></h2><div id="detail"></div></dialog>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), dialog=document.querySelector('dialog');
+const tones=new Map(Object.entries({ok:'#60edc6',cached:'#8ecaff',invalid:'#ff949f',held:'#ffd078',skipped:'#b5c6db',disagree:'#ffa580',abstain:'#d3aaff'}));
+const tone=s=>tones.get(s)||'#edf4fc';
+const num=n=>n.toLocaleString('en-GB',{maximumFractionDigits:8});
+const usd=n=>n===null?'Unknown':'$'+num(n);
+const time=n=>n>=1000?num(n/1000)+' s':num(n)+' ms';
+const sum=(rows,key)=>rows.reduce((total,r)=>total+(r[key]??0),0);
+function el(tag,text,cls){
+  const node=document.createElement(tag);
+  if(text!==undefined)node.textContent=text;
+  if(cls)node.className=cls;
+  return node;
+}
+function button(text,fn,cls){const b=el('button',text,cls);b.onclick=fn;return b}
+function badge(s){const b=el('span',s,'badge');b.style.setProperty('--tone',tone(s));return b}
+let current,base,rows=[],matches=[],limit=150;
+function parse(data,live=false){
+  const string=x=>typeof x==='string', positive=x=>Number.isFinite(x)&&x>=0;
+  if(!data||!string(data.run)||!string(data.manifest)||!(live&&data.elapsed_ms===null)&&!positive(data.elapsed_ms)||!Array.isArray(data.records))throw Error('Expected run, manifest, elapsed_ms and a records array.');
+  const byId=new Map(),children=new Map();
+  data.records.forEach((r,i)=>{
+    if(!r||!['id','stage','variant','item','kind','status','decision','model','hash','input_hash'].every(k=>string(r[k]))||!r.id||!r.status||!positive(r.elapsed_ms)||!positive(r.tokens)||!(r.cost_usd===null||positive(r.cost_usd))||![r.parents,r.citations].every(a=>Array.isArray(a)&&a.every(string)))throw Error(`Invalid record ${i+1}. Check fields, timings and ID arrays.`);
+    if(byId.has(r.id))throw Error('Duplicate ID: '+r.id);
+    byId.set(r.id,r);children.set(r.id,[]);
+  });
+  for(const r of data.records)for(const id of r.parents)children.get(id)?.push(r.id);
+  return {data,byId,children};
+}
+for(const [id,target] of [['start','file'],['open','file'],['compare','baseline']])$(id).onclick=()=>$(target).click();
+for(const input of [$('file'),$('baseline')])input.onchange=async()=>{
+  const file=input.files[0];if(!file)return;
+  input.value='';$('error').textContent='';
+  for(const id of ['open','start','compare','clear'])$(id).disabled=true;
+  try{
+    const report=parse(JSON.parse(await file.text()));
+    if(input===$('file')){current=report;base=null}else base=report;
+    render();
+  }catch(e){$('error').textContent='Cannot open '+file.name+': '+e.message}
+  finally{for(const id of ['open','start','clear'])$(id).disabled=false;$('compare').disabled=!current}
+};
+$('clear').onclick=()=>{base=null;render()};
+function metrics({records,elapsed_ms}){
+  const unknown=records.filter(r=>r.cost_usd===null).length;
+  return [['Records',num(records.length)],['Wall time',elapsed_ms===null?'Pending':time(elapsed_ms)],['Tokens',num(sum(records,'tokens'))],['Known cost',usd(sum(records,'cost_usd'))+(unknown?' · '+unknown+' unknown':'')]];
+}
+function render(keep=false){
+  const stage=$('stage').value,status=$('status').value;
+  $('viewer').hidden=false;$('empty').hidden=true;
+  const data=current.data;
+  $('run').textContent=data.run;$('manifest').textContent='Manifest: '+data.manifest;
+  $('against').textContent=base?`Baseline: ${base.data.run} · ${base.data.manifest} · matched by ID${base.data.manifest!==data.manifest?' · Different manifests':''}`:'';
+  for(const id of ['clear','change','diff'])$(id).hidden=!base;
+  const prior=base&&metrics(base.data);
+  $('metrics').replaceChildren(...metrics(data).map(([label,value],i)=>{
+    const box=el('div');box.append(el('small',label),el('strong',value));if(base)box.append(el('small','Baseline '+prior[i][1]));return box;
+  }));
+  const ids=new Set([...current.byId.keys(),...(base?.byId.keys()||[])]);
+  rows=Array.from(ids,id=>{
+    const a=current.byId.get(id),b=base?.byId.get(id),r=a||b;
+    const fields=a&&b?[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k])):[];
+    const change=!base?'':!a?'Removed':!b?'Added':fields.length?'Changed':'Unchanged';
+    return {a,b,r,change,fields};
+  });
+  for(const key of ['status','stage']){
+    const values=new Set(rows.map(x=>x.r[key]));
+    $(key).replaceChildren(new Option(key==='status'?'All statuses':'All stages',''),...Array.from(values,v=>new Option(v||'(empty)',v)));
+  }
+  const counts=new Map();for(const r of data.records)counts.set(r.status,(counts.get(r.status)||0)+1);
+  $('statuses').replaceChildren(...Array.from(counts,([s,n])=>{
+    const chip=button(s+'  '+n,()=>{$('status').value=$('status').value===s?'':s;filter()});
+    chip.dataset.status=s;chip.style.setProperty('--tone',tone(s));return chip;
+  }));
+  graph();
+  if(keep){$('stage').value=stage;$('status').value=status;filter()}else reset();
+}
+function graph(){
+  const {byId,children}=current,box=$('graph');box.replaceChildren();$('warning').textContent='';
+  if(!byId.size){box.textContent='No records.';return}
+  const degree=new Map(),depth=new Map(),queue=[];let missing=0;
+  for(const [id,r] of byId){
+    const n=r.parents.filter(p=>byId.has(p)).length;missing+=r.parents.length-n;
+    degree.set(id,n);depth.set(id,0);if(!n)queue.push(id);
+  }
+  // Iterative topological layering also handles out-of-order reports.
+  let last=0;
+  for(const id of queue)for(const child of children.get(id)){
+    depth.set(child,Math.max(depth.get(child),depth.get(id)+1));last=Math.max(last,depth.get(child));
+    degree.set(child,degree.get(child)-1);if(!degree.get(child))queue.push(child);
+  }
+  const cycle=queue.length!==byId.size;
+  $('warning').textContent=[missing?missing+' missing parent link(s).':'',cycle?'Dependency cycle: unresolved records grouped at right.':''].join(' ').trim();
+  const plane=el('div'),positions=new Map(),levels=new Map();plane.id='plane';
+  const svg=(tag,attrs)=>{const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)node.setAttribute(k,attrs[k]);return node};
+  const lines=svg('svg',{'aria-hidden':true});plane.append(lines);
+  const marker=svg('marker',{id:'arrow',markerWidth:6,markerHeight:6,refX:6,refY:3,orient:'auto'});
+  marker.append(svg('path',{d:'M0 0L6 3L0 6Z',fill:'#75a6ba'}));lines.append(marker);
+  let w=0,h=0;
+  for(const [id,r] of byId){
+    const level=degree.get(id)?last+1:depth.get(id),row=levels.get(level)||0;
+    levels.set(level,row+1);const x=14+level*258,y=14+row*104;
+    positions.set(id,{x,y:y+38});w=Math.max(w,x+230);h=Math.max(h,y+92);
+    const node=button('',()=>inspect(id),'node');node.title=id+' · '+r.stage+' · '+r.item;
+    node.append(el('small',r.stage+' / '+r.variant),el('b',id),el('small',r.status+' · '+time(r.elapsed_ms)));
+    node.style.setProperty('--tone',tone(r.status));node.style.left=x+'px';node.style.top=y+'px';plane.append(node);
+  }
+  for(const [id,r] of byId)for(const p of r.parents){
+    if(!positions.has(p))continue;
+    const a=positions.get(p),b=positions.get(id),x=a.x+190;
+    let d=`M${x} ${a.y} C${x+34} ${a.y} ${b.x-34} ${b.y} ${b.x} ${b.y}`;
+    if(a.x===b.x)d=`M${x} ${a.y}h22 V${b.y-46} H${b.x+95}v8`;
+    else if(b.x-a.x>258)d=`M${x} ${a.y}h30 V${a.y+50} H${b.x-28} V${b.y} H${b.x}`;
+    lines.append(svg('path',{d,class:'edge','marker-end':'url(#arrow)'}));
+  }
+  lines.setAttribute('width',w);lines.setAttribute('height',h);plane.style.width=w+'px';plane.style.height=h+'px';box.append(plane);box.scrollTo(0,0);
+}
+function inspect(id){
+  const detail=$('detail');detail.replaceChildren();$('title').textContent=id;
+  const row=rows.find(x=>x.r.id===id);
+  if(base)detail.append(el('p',row.change+(row.fields.length?': '+row.fields.join(', '):'')));
+  for(const [label,run] of [['Current',current],['Baseline',base]]){
+    const r=run?.byId.get(id);if(!r)continue;
+    detail.append(el('h3',label+' · '+r.stage+' / '+r.variant),badge(r.status),el('p',r.decision),el('p',`${r.model} · ${time(r.elapsed_ms)} · ${num(r.tokens)} tokens · ${usd(r.cost_usd)}`));
+    for(const [name,ids] of [['Parents',r.parents],['Children',run.children.get(id)],['Citations',r.citations]]){
+      const line=el('div',name+': '+(ids.length?'':'—'));
+      for(const ref of ids)line.append(run.byId.has(ref)?button(ref,()=>inspect(ref),'link'):el('code',ref+' (not in run) '));
+      detail.append(line);
+    }
+    detail.append(el('pre',JSON.stringify(r,null,2)));
+  }
+  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;$('title').focus();
+}
+$('close').onclick=()=>dialog.close();
+function reset(){HTMLFormElement.prototype.reset.call($('filters'));filter()}
+$('reset').onclick=reset;$('filters').oninput=filter;$('filters').onsubmit=e=>e.preventDefault();
+function filter(){
+  const q=$('query').value.toLowerCase().trim(),sort=$('sort').value;
+  matches=rows.filter(({r,change})=>['status','stage'].every(k=>!$(k).value||$(k).value===r[k])&&(!$('change').value||$('change').value===change)&&(!q||Object.values(r).some(v=>String(typeof v==='object'?JSON.stringify(v):v).toLowerCase().includes(q))));
+  if(sort)matches.sort((a,b)=>(b.r[sort]??-1)-(a.r[sort]??-1));
+  for(const chip of $('statuses').children)chip.setAttribute('aria-pressed',chip.dataset.status===$('status').value);
+  limit=150;ledger();
+}
+function ledger(){
+  const body=document.querySelector('tbody');body.replaceChildren();
+  const n=matches.filter(x=>x.a).length;
+  $('count').textContent=`${matches.length} of ${rows.length} records · ${n} current for export`;
+  $('export').disabled=!n;$('more').hidden=matches.length<=limit;
+  for(const {r,b,change} of matches.slice(0,limit)){
+    const tr=body.insertRow();tr.insertCell().append(button(r.id,()=>inspect(r.id),'link'),el('small',r.item));
+    tr.insertCell().append(r.stage,el('small',r.variant));tr.insertCell().append(badge(r.status));tr.insertCell().textContent=r.decision;
+    if(base)tr.insertCell().append(change,el('small',b&&change==='Changed'?'Was '+b.status:''));
+    for(const [key,fmt] of [['elapsed_ms',time],['tokens',num],['cost_usd',usd]]){
+      const td=tr.insertCell();td.append(fmt(r[key]));if(b&&b[key]!==r[key])td.append(el('small','Was '+fmt(b[key])));
+    }
+  }
+}
+$('more').onclick=()=>{limit+=150;ledger()};
+$('export').onclick=()=>{
+  const data={...current.data,records:matches.filter(x=>x.a).map(x=>x.a)};
+  const a=el('a');a.download='flow-filtered.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+if(document.querySelector('main[data-live]')){
+  $('live').hidden=false;$('empty').hidden=true;$('open').hidden=true;
+  const stream=new EventSource('/events');
+  let watchdog;
+  function stale(){
+    $('process').textContent='';
+    $('connection').textContent='Disconnected · last snapshot only · retrying';
+    $('cpu').textContent=$('memory').textContent='—';
+  }
+  stream.onerror=stale;
+  stream.onmessage=event=>{
+    const {execution:x,cpu,memory,process,timestamp}=JSON.parse(event.data);
+    clearTimeout(watchdog);watchdog=setTimeout(stale,6000);
+    $('connection').textContent='Connected · '+new Date(timestamp*1000).toLocaleTimeString();
+    $('cpu').textContent=cpu===null?'—':cpu+'%';
+    $('memory').textContent=memory===null?'—':(memory/2**30).toFixed(2)+' GiB';
+    if(process)$('process').textContent=`PID ${process.pid} · ${process.state}`+
+      (process.rss===undefined?'':` · ${process.cpu}% CPU · ${(process.rss/2**20).toFixed(1)} MiB RSS`);
+    if(!x)return;
+    $('state').textContent=x.state;
+    $('batches').textContent=x.report?`${x.done} / ${x.total} batches sealed`:'';
+    $('progress').max=x.total||1;$('progress').value=x.done||0;
+    try{
+      if(x.report){
+        const next=parse(x.report,true);
+        const keep=current?.data.run===next.data.run;
+        if(!keep)base=null;
+        current=next;render(keep);$('compare').disabled=false;
+        if(dialog.open){
+          const id=$('title').textContent;
+          if(keep&&current.byId.has(id))inspect(id);else dialog.close();
+        }
+        return;
+      }
+    }catch(e){$('state').textContent='Invalid report fields'}
+    dialog.close();current=base=null;$('viewer').hidden=true;$('compare').disabled=true;
+  };
+}
+</script>
+</html>

@@ -2,15 +2,17 @@
 
 # Flashpoint | Parallel sandbox execution for AI agents
 
-Flashpoint is an open-source Rust engine that runs independent jobs across a fleet, isolates each task and records its result. Use it from a terminal, Python, Rust or an MCP client. Bring your own agent framework, or skip the model entirely.
+Run independent jobs in parallel and look up each result after the sandbox is gone. Flashpoint is an open-source Rust engine for a terminal, Python, Rust or an MCP client. Bring your own agent framework, or skip the model entirely.
 
-**[Download v0.2.0](https://github.com/Magda-la/flashpoint/releases/tag/v0.2.0)** · **[Production guide](docs/production.md)** · **[Install with AI](#install-with-ai)** · [Run locally](#run-locally) · [Benchmarks](#benchmarks) · [SDKs and MCP](engine/sdk/README.md) · [MIT](LICENSE)
+**[Download Core v0.2.0](https://github.com/Magda-la/flashpoint/releases/tag/v0.2.0)** · [Run locally](#run-locally) · [Install with AI](#install-with-ai) · [Production guide](docs/production.md) · [SDKs and MCP](engine/sdk/README.md) · [MIT](LICENSE)
 
-**[2,000 Docker containers resident](engine/lab/LIVE.md)** · **5.21 ms median warm dispatch** · **10,000 WASM jobs in 5.99 s median**
+| If you need to… | Start here |
+|---|---|
+| Run a batch and retrieve results by ID | [Core 0.2.0](#run-locally). One local WebAssembly job needs no Docker or model. |
+| Compare decisions when the evidence changes | [Flow 0.3.0-alpha.3](docs/flow.md). Optional source preview on `main`, not part of the Core download. |
+| Decide whether to add runners or prepare containers in advance | [Benchmarks](#benchmarks) and [research notes](docs/research.md). |
 
-These are [preview baseline results](engine/lab/LIVE.md). The [new opt-in pipeline](engine/lab/IGNITION.md) reduced readiness time for 64 containers, but took **777.98 s** for 2,000. It remains off by default.
-
-Those are separate measurements on a 12-vCPU VM. Filling the two pools took 541.61 seconds. The WASM test squaring integers did not launch containers or call a model.
+**How fast?** A 12-vCPU VM [held 2,000 Docker containers at once](engine/lab/LIVE.md). Preparing them took **541.61 seconds**. Dispatch to a prepared container took **5.21 ms median**, not including job completion. A separate test finished **10,000 WebAssembly jobs in 5.99 seconds median**. It squared integers, not model prompts, and created no containers.
 
 A project of [Magdala Labs](https://github.com/Magda-la).
 
@@ -41,6 +43,12 @@ target/release/flashpoint get "$state/jobs.db" square-12
 
 Look for **144**. The second command reads the persisted result after the first process exits. Reusing the ID in that ledger should fail.
 
+## When two sources disagree
+
+A memo says “Inspection passed”. The register says “Inspection pending”. Which result changes if the memo is withheld?
+
+The [Flow example](docs/flow.md) runs both versions, keeps the original records and shows why the review changed from `disagree` to `pending`. You can check the saved output without calling a model. This demonstrates sensitivity to a source, not which source is true.
+
 ## How it works
 
 ![A coordinator checks policy and capacity, routes jobs to four runtime families and records results in each runner ledger](docs/assets/route.svg)
@@ -51,6 +59,12 @@ Look for **144**. The second command reads the persisted result after the first 
 - **Follow a mission.** [Mission control](engine/dashboard/README.md) shows runner allocations, outcome by batch, throughput and optional cost estimates. Inspect individual receipts in the ledger.
 
 ## Benchmarks
+
+**Choose the measurement that matches the job.** A running container, a dispatched command and a verified result are three different milestones.
+
+- **First use.** In a [separate provisioning trial](engine/lab/IGNITION.md), the opt-in pipeline shortened preparation for 64 containers but took **777.98 s** for 2,000. It remains off by default. The runs had different background loads.
+- **Repeated small batches.** On one Mac, two warm Flashpoint processes took **535 ms** versus **678 ms** for one at 4,096 integer squares. A plain loop with SQLite took **96 ms**. [What the comparison includes](docs/research.md#when-does-a-second-runner-help).
+- **Mixed capacity.** The following two-host comparison measures how quickly a fleet finishes a wave when idle runners can take pending work. It is not the single-host measurement above.
 
 ![10,000 WebAssembly jobs: median time fell from 66.17 to 47.90 seconds with adaptive scheduling and work stealing](docs/assets/throughput.svg)
 
@@ -74,6 +88,7 @@ Real trace from the small 2-vCPU Proxmox guest. The last of three streamed waves
 | Document pipelines | One sanitised record per WASM invocation | Validate schema and reconcile missing IDs |
 | CI and code tools | One test shard per isolated workspace | Keep outputs, discard the workspace |
 | Simulations | One parameter set per mission | Rank reproducible results without model calls |
+| Policy review | Score the same synthetic cases against alternative rules | Compare [missed cases, false alarms and review work](docs/research.md#what-does-a-wrong-answer-cost) |
 
 ## Build with us
 

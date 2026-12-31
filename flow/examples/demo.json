@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "objects": {"source":{"class":"primary","text":"Inspection pending"},"memo":{"class":"summary","text":"Inspection passed"}},
+  "items":[{"id":"a","value":12,"evidence":["source","memo"]},{"id":"b","value":12,"evidence":["source","memo"]},{"id":"c","value":2}],
+  "variants":{"primary":["summary"]},
+  "stages":[
+    {"id":"screen","kind":"wasm","module":"gate.wat","coalesce":true},
+    {"id":"first","kind":"match","depends":["screen"],"when":"1","needle":"passed","independent":true},
+    {"id":"second","kind":"match","depends":["screen"],"when":"1","needle":"pending","independent":true},
+    {"id":"review","kind":"consensus","depends":["first","second"],"policy":"unanimous","quorum":2},
+    {"id":"totals","kind":"reduce","depends":["review"]}
+  ]
+}
