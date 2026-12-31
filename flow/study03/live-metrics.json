@@ -1,0 +1,539 @@
+{
+  "baseline_elapsed_ms": [
+    138298,
+    53250
+  ],
+  "escalation_seconds": 90.62455629196484,
+  "invalid": 0,
+  "models": [
+    "gemma3:1b",
+    "llama3.2:3b",
+    "qwen3:0.6b"
+  ],
+  "risk": {
+    "balanced": {
+      "calibration": {
+        "escalate": {
+          "correct": 157,
+          "coverage": 0.905,
+          "fn": 22,
+          "fp": 2,
+          "loss": 43,
+          "n": 200,
+          "review": 19,
+          "tn": 86,
+          "tp": 71
+        },
+        "first": {
+          "correct": 93,
+          "coverage": 0.905,
+          "fn": 0,
+          "fp": 88,
+          "loss": 107,
+          "n": 200,
+          "review": 19,
+          "tn": 0,
+          "tp": 93
+        },
+        "prefer_negative": {
+          "correct": 157,
+          "coverage": 0.905,
+          "fn": 22,
+          "fp": 2,
+          "loss": 43,
+          "n": 200,
+          "review": 19,
+          "tn": 86,
+          "tp": 71
+        },
+        "prefer_positive": {
+          "correct": 93,
+          "coverage": 0.905,
+          "fn": 0,
+          "fp": 88,
+          "loss": 107,
+          "n": 200,
+          "review": 19,
+          "tn": 0,
+          "tp": 93
+        },
+        "second": {
+          "correct": 157,
+          "coverage": 0.905,
+          "fn": 22,
+          "fp": 2,
+          "loss": 43,
+          "n": 200,
+          "review": 19,
+          "tn": 86,
+          "tp": 71
+        },
+        "strict": {
+          "correct": 71,
+          "coverage": 0.365,
+          "fn": 0,
+          "fp": 2,
+          "loss": 129,
+          "n": 200,
+          "review": 127,
+          "tn": 0,
+          "tp": 71
+        }
+      },
+      "holdout": {
+        "escalate": {
+          "correct": 618,
+          "coverage": 0.8987499999999999,
+          "fn": 86,
+          "fp": 15,
+          "loss": 182,
+          "n": 800,
+          "review": 81,
+          "tn": 347,
+          "tp": 271
+        },
+        "first": {
+          "correct": 357,
+          "coverage": 0.8987499999999999,
+          "fn": 0,
+          "fp": 362,
+          "loss": 443,
+          "n": 800,
+          "review": 81,
+          "tn": 0,
+          "tp": 357
+        },
+        "prefer_negative": {
+          "correct": 610,
+          "coverage": 0.8987499999999999,
+          "fn": 95,
+          "fp": 14,
+          "loss": 190,
+          "n": 800,
+          "review": 81,
+          "tn": 348,
+          "tp": 262
+        },
+        "prefer_positive": {
+          "correct": 357,
+          "coverage": 0.8987499999999999,
+          "fn": 0,
+          "fp": 362,
+          "loss": 443,
+          "n": 800,
+          "review": 81,
+          "tn": 0,
+          "tp": 357
+        },
+        "second": {
+          "correct": 610,
+          "coverage": 0.8987499999999999,
+          "fn": 95,
+          "fp": 14,
+          "loss": 190,
+          "n": 800,
+          "review": 81,
+          "tn": 348,
+          "tp": 262
+        },
+        "strict": {
+          "correct": 262,
+          "coverage": 0.345,
+          "fn": 0,
+          "fp": 14,
+          "loss": 538,
+          "n": 800,
+          "review": 524,
+          "tn": 0,
+          "tp": 262
+        }
+      },
+      "penalties": {
+        "fn": 1,
+        "fp": 1,
+        "review": 1
+      },
+      "selected": "escalate"
+    },
+    "precision": {
+      "calibration": {
+        "escalate": {
+          "correct": 157,
+          "coverage": 0.905,
+          "fn": 22,
+          "fp": 2,
+          "loss": 80,
+          "n": 200,
+          "review": 19,
+          "tn": 86,
+          "tp": 71
+        },
+        "first": {
+          "correct": 93,
+          "coverage": 0.905,
+          "fn": 0,
+          "fp": 88,
+          "loss": 918,
+          "n": 200,
+          "review": 19,
+          "tn": 0,
+          "tp": 93
+        },
+        "prefer_negative": {
+          "correct": 157,
+          "coverage": 0.905,
+          "fn": 22,
+          "fp": 2,
+          "loss": 80,
+          "n": 200,
+          "review": 19,
+          "tn": 86,
+          "tp": 71
+        },
+        "prefer_positive": {
+          "correct": 93,
+          "coverage": 0.905,
+          "fn": 0,
+          "fp": 88,
+          "loss": 918,
+          "n": 200,
+          "review": 19,
+          "tn": 0,
+          "tp": 93
+        },
+        "second": {
+          "correct": 157,
+          "coverage": 0.905,
+          "fn": 22,
+          "fp": 2,
+          "loss": 80,
+          "n": 200,
+          "review": 19,
+          "tn": 86,
+          "tp": 71
+        },
+        "strict": {
+          "correct": 71,
+          "coverage": 0.365,
+          "fn": 0,
+          "fp": 2,
+          "loss": 274,
+          "n": 200,
+          "review": 127,
+          "tn": 0,
+          "tp": 71
+        }
+      },
+      "holdout": {
+        "escalate": {
+          "correct": 618,
+          "coverage": 0.8987499999999999,
+          "fn": 86,
+          "fp": 15,
+          "loss": 398,
+          "n": 800,
+          "review": 81,
+          "tn": 347,
+          "tp": 271
+        },
+        "first": {
+          "correct": 357,
+          "coverage": 0.8987499999999999,
+          "fn": 0,
+          "fp": 362,
+          "loss": 3782,
+          "n": 800,
+          "review": 81,
+          "tn": 0,
+          "tp": 357
+        },
+        "prefer_negative": {
+          "correct": 610,
+          "coverage": 0.8987499999999999,
+          "fn": 95,
+          "fp": 14,
+          "loss": 397,
+          "n": 800,
+          "review": 81,
+          "tn": 348,
+          "tp": 262
+        },
+        "prefer_positive": {
+          "correct": 357,
+          "coverage": 0.8987499999999999,
+          "fn": 0,
+          "fp": 362,
+          "loss": 3782,
+          "n": 800,
+          "review": 81,
+          "tn": 0,
+          "tp": 357
+        },
+        "second": {
+          "correct": 610,
+          "coverage": 0.8987499999999999,
+          "fn": 95,
+          "fp": 14,
+          "loss": 397,
+          "n": 800,
+          "review": 81,
+          "tn": 348,
+          "tp": 262
+        },
+        "strict": {
+          "correct": 262,
+          "coverage": 0.345,
+          "fn": 0,
+          "fp": 14,
+          "loss": 1188,
+          "n": 800,
+          "review": 524,
+          "tn": 0,
+          "tp": 262
+        }
+      },
+      "penalties": {
+        "fn": 1,
+        "fp": 10,
+        "review": 2
+      },
+      "selected": "escalate"
+    },
+    "safety": {
+      "calibration": {
+        "escalate": {
+          "correct": 157,
+          "coverage": 0.905,
+          "fn": 22,
+          "fp": 2,
+          "loss": 260,
+          "n": 200,
+          "review": 19,
+          "tn": 86,
+          "tp": 71
+        },
+        "first": {
+          "correct": 93,
+          "coverage": 0.905,
+          "fn": 0,
+          "fp": 88,
+          "loss": 126,
+          "n": 200,
+          "review": 19,
+          "tn": 0,
+          "tp": 93
+        },
+        "prefer_negative": {
+          "correct": 157,
+          "coverage": 0.905,
+          "fn": 22,
+          "fp": 2,
+          "loss": 260,
+          "n": 200,
+          "review": 19,
+          "tn": 86,
+          "tp": 71
+        },
+        "prefer_positive": {
+          "correct": 93,
+          "coverage": 0.905,
+          "fn": 0,
+          "fp": 88,
+          "loss": 126,
+          "n": 200,
+          "review": 19,
+          "tn": 0,
+          "tp": 93
+        },
+        "second": {
+          "correct": 157,
+          "coverage": 0.905,
+          "fn": 22,
+          "fp": 2,
+          "loss": 260,
+          "n": 200,
+          "review": 19,
+          "tn": 86,
+          "tp": 71
+        },
+        "strict": {
+          "correct": 71,
+          "coverage": 0.365,
+          "fn": 0,
+          "fp": 2,
+          "loss": 256,
+          "n": 200,
+          "review": 127,
+          "tn": 0,
+          "tp": 71
+        }
+      },
+      "holdout": {
+        "escalate": {
+          "correct": 618,
+          "coverage": 0.8987499999999999,
+          "fn": 86,
+          "fp": 15,
+          "loss": 1037,
+          "n": 800,
+          "review": 81,
+          "tn": 347,
+          "tp": 271
+        },
+        "first": {
+          "correct": 357,
+          "coverage": 0.8987499999999999,
+          "fn": 0,
+          "fp": 362,
+          "loss": 524,
+          "n": 800,
+          "review": 81,
+          "tn": 0,
+          "tp": 357
+        },
+        "prefer_negative": {
+          "correct": 610,
+          "coverage": 0.8987499999999999,
+          "fn": 95,
+          "fp": 14,
+          "loss": 1126,
+          "n": 800,
+          "review": 81,
+          "tn": 348,
+          "tp": 262
+        },
+        "prefer_positive": {
+          "correct": 357,
+          "coverage": 0.8987499999999999,
+          "fn": 0,
+          "fp": 362,
+          "loss": 524,
+          "n": 800,
+          "review": 81,
+          "tn": 0,
+          "tp": 357
+        },
+        "second": {
+          "correct": 610,
+          "coverage": 0.8987499999999999,
+          "fn": 95,
+          "fp": 14,
+          "loss": 1126,
+          "n": 800,
+          "review": 81,
+          "tn": 348,
+          "tp": 262
+        },
+        "strict": {
+          "correct": 262,
+          "coverage": 0.345,
+          "fn": 0,
+          "fp": 14,
+          "loss": 1062,
+          "n": 800,
+          "review": 524,
+          "tn": 0,
+          "tp": 262
+        }
+      },
+      "penalties": {
+        "fn": 10,
+        "fp": 1,
+        "review": 2
+      },
+      "selected": "first"
+    }
+  },
+  "summary": {
+    "escalate": {
+      "api_usd": 0.0,
+      "api_usd_per_correct": 0.0,
+      "calls": 2351,
+      "correct": 775,
+      "coverage": 0.9,
+      "fn": 108,
+      "fp": 17,
+      "loss": 225,
+      "n": 1000,
+      "review": 100,
+      "tn": 433,
+      "tokens": 501197,
+      "tp": 342
+    },
+    "first": {
+      "api_usd": 0.0,
+      "api_usd_per_correct": 0.0,
+      "calls": 900,
+      "correct": 450,
+      "coverage": 0.9,
+      "fn": 0,
+      "fp": 450,
+      "loss": 550,
+      "n": 1000,
+      "review": 100,
+      "tn": 0,
+      "tokens": 192000,
+      "tp": 450
+    },
+    "prefer_negative": {
+      "api_usd": 0.0,
+      "api_usd_per_correct": 0.0,
+      "calls": 1800,
+      "correct": 767,
+      "coverage": 0.9,
+      "fn": 117,
+      "fp": 16,
+      "loss": 233,
+      "n": 1000,
+      "review": 100,
+      "tn": 434,
+      "tokens": 385800,
+      "tp": 333
+    },
+    "prefer_positive": {
+      "api_usd": 0.0,
+      "api_usd_per_correct": 0.0,
+      "calls": 1800,
+      "correct": 450,
+      "coverage": 0.9,
+      "fn": 0,
+      "fp": 450,
+      "loss": 550,
+      "n": 1000,
+      "review": 100,
+      "tn": 0,
+      "tokens": 385800,
+      "tp": 450
+    },
+    "second": {
+      "api_usd": 0.0,
+      "api_usd_per_correct": 0.0,
+      "calls": 900,
+      "correct": 767,
+      "coverage": 0.9,
+      "fn": 117,
+      "fp": 16,
+      "loss": 233,
+      "n": 1000,
+      "review": 100,
+      "tn": 434,
+      "tokens": 193800,
+      "tp": 333
+    },
+    "strict": {
+      "api_usd": 0.0,
+      "api_usd_per_correct": 0.0,
+      "calls": 1800,
+      "correct": 333,
+      "coverage": 0.349,
+      "fn": 0,
+      "fp": 16,
+      "loss": 667,
+      "n": 1000,
+      "review": 651,
+      "tn": 0,
+      "tokens": 385800,
+      "tp": 333
+    }
+  }
+}
