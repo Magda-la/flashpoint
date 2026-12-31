@@ -1,0 +1,67 @@
+name: "Report a performance result"
+description: "Compare a regression or a new measurement against a reproducible baseline."
+title: "[Benchmark] "
+labels: ["benchmark", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use synthetic examples. For a possible vulnerability, [report privately](https://github.com/Magda-la/flashpoint/security/advisories/new) instead.
+        [Search existing reports](https://github.com/Magda-la/flashpoint/issues?q=is%3Aissue) or read the [issue guide](https://github.com/Magda-la/flashpoint/blob/main/docs/issue-flow.md).
+  - type: input
+    id: version
+    attributes:
+      label: "Version or commit"
+      description: "Give the tag or commit and name the command or package. Include the last good revision if known."
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: "What did you time?"
+      description: "Pick one primary boundary. Report other phases separately."
+      options:
+        - "Cold start to first verified result"
+        - "Pool preparation to full readiness"
+        - "Dispatch to a prepared sandbox"
+        - "End-to-end work and verified results"
+        - "Model inference"
+        - "Cleanup or replenishment"
+        - "Other measured phase"
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: "Hardware and workload"
+      description: "OS, CPU, RAM, limits, worker count, adapter, batch size, concurrency and cache or image state. Distinguish resident containers, jobs and calls."
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: "Baseline and method"
+      description: "Give the synthetic input, commands, timer start and end, number of runs and what changed between conditions."
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: "Measurements with units"
+      description: "Give counts, median and p95 where the sample permits. Keep failures and cold starts visible. Mark estimates separately."
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: "Verification and cleanup"
+      description: "How many unique results or ready containers did you independently verify? Account for retries, skipped work and resources left behind. Say what was not checked."
+    validations:
+      required: true
+  - type: checkboxes
+    id: public-check
+    attributes:
+      label: "Safe to publish"
+      options:
+        - label: "I left out secrets, personal data, internal addresses, private logs and run directories."
+          required: true

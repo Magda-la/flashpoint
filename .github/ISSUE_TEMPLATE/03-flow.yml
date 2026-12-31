@@ -1,0 +1,64 @@
+name: "Report a Flow decision or replay problem"
+description: "Investigate a wrong decision, missing citation, unexpected change or failed verification."
+title: "[Flow] "
+labels: ["flow", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use synthetic examples. For a possible vulnerability, [report privately](https://github.com/Magda-la/flashpoint/security/advisories/new) instead.
+        [Search existing reports](https://github.com/Magda-la/flashpoint/issues?q=is%3Aissue) or read the [issue guide](https://github.com/Magda-la/flashpoint/blob/main/docs/issue-flow.md).
+  - type: input
+    id: version
+    attributes:
+      label: "Version or commit"
+      description: "Give the tag or commit and name the command or package. Include the last good revision if known."
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: "Point of divergence"
+      description: "Identify the first unexpected observation."
+      options:
+        - "Plan or input validation"
+        - "Decision or abstention"
+        - "Evidence or citation"
+        - "Verification, replay or recovery"
+        - "Comparison or sensitivity"
+        - "Other Flow behaviour"
+    validations:
+      required: true
+  - type: textarea
+    id: fixture
+    attributes:
+      label: "Reproducible example"
+      description: "Start with the offline demo or a minimal synthetic plan. Include the command, variant and record ID. Identify recorded, simulated or live inference."
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: "Evidence and expected decision"
+      description: "Which source controls, at what cut-off, and under which rule? Explain when the result should stay unresolved."
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "Observed result and impact"
+      description: "Give the actual status and citation IDs, if any. Distinguish false alarms, misses and unresolved work from integrity failures."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Read-back and recovery"
+      description: "If safe, describe verify or explain output. Preserve the original privately. Never resubmit an uncertain job just to fill in this form."
+  - type: checkboxes
+    id: public-check
+    attributes:
+      label: "Safe to publish"
+      options:
+        - label: "I left out secrets, personal data, internal addresses, private logs and run directories."
+          required: true

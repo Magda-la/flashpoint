@@ -1,0 +1,65 @@
+name: "Report a bug"
+description: "Something failed, returned the wrong result or left resources behind."
+title: "[Bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use synthetic examples. For a possible vulnerability, [report privately](https://github.com/Magda-la/flashpoint/security/advisories/new) instead.
+        [Search existing reports](https://github.com/Magda-la/flashpoint/issues?q=is%3Aissue) or read the [issue guide](https://github.com/Magda-la/flashpoint/blob/main/docs/issue-flow.md).
+  - type: dropdown
+    id: component
+    attributes:
+      label: "Affected area"
+      description: "Choose the nearest match."
+      options:
+        - "Core runner or ledger"
+        - "Docker, containerd or microVM"
+        - "WebAssembly or local process"
+        - "Fleet, scheduling or dashboard"
+        - "Flow preview"
+        - "Legacy Python spawner"
+        - "Installation or other"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Version or commit"
+      description: "Give the tag or commit and name the command or package. Include the last good revision if known."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "Test environment"
+      description: "OS, CPU architecture, runtime and relevant versions. Omit names and addresses of machines."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: "Smallest reproduction"
+      description: "Give the steps or a minimal synthetic command, starting from a clean state. Do not rerun an uncertain submission."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "Expected and actual results"
+      description: "What should have happened, what did you observe and who is affected? Include a short, sanitised error if useful."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Recovery and cleanup"
+      description: "If relevant, describe any receipt, duplicate, retry, orphaned resource or workaround. Do not upload a ledger."
+  - type: checkboxes
+    id: public-check
+    attributes:
+      label: "Safe to publish"
+      options:
+        - label: "I left out secrets, personal data, internal addresses, private logs and run directories."
+          required: true

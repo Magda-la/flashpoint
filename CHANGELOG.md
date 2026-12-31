@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- [Issue forms and triage rules](docs/issue-flow.md) separate bugs, performance, Flow decisions, proposals and documentation, with a verification checklist for pull requests.
 - Try [Flow 0.3.0-alpha.3](docs/flow.md) from source on `main`. Compare decisions under different evidence policies and verify saved records without calling a model again. Flow is optional and is not included in the Core v0.2.0 packages.
 - [Research notes](docs/research.md) distinguish cold preparation, warm dispatch and verified output, and compare the costs of conflicting decisions. No change to Core runtime defaults.
 

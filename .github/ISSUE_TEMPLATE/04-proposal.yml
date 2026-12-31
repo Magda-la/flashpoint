@@ -1,0 +1,58 @@
+name: "Propose a change"
+description: "Describe the workload, constraints and a test that would justify the change."
+title: "[Proposal] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use synthetic examples. For a possible vulnerability, [report privately](https://github.com/Magda-la/flashpoint/security/advisories/new) instead.
+        [Search existing reports](https://github.com/Magda-la/flashpoint/issues?q=is%3Aissue) or read the [issue guide](https://github.com/Magda-la/flashpoint/blob/main/docs/issue-flow.md).
+  - type: dropdown
+    id: component
+    attributes:
+      label: "Affected area"
+      description: "Choose the nearest match."
+      options:
+        - "Core runner or ledger"
+        - "Docker, containerd or microVM"
+        - "WebAssembly or local process"
+        - "Fleet, scheduling or dashboard"
+        - "Flow preview"
+        - "Legacy Python spawner"
+        - "Installation or other"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem to solve"
+      description: "Who needs this, and what happens with the current approach?"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Proposed behaviour and limits"
+      description: "Describe the smallest change, what stays out of scope and any implications for isolation, cost or compatibility."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Acceptance check"
+      description: "Give a synthetic example, a measurable success condition and a case that must still fail safely."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives considered"
+      description: "What simpler approach or existing option did you try?"
+  - type: checkboxes
+    id: public-check
+    attributes:
+      label: "Safe to publish"
+      options:
+        - label: "I left out secrets, personal data, internal addresses, private logs and run directories."
+          required: true
